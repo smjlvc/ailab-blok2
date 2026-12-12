@@ -22,19 +22,51 @@ MAX_QUESTION_CHARS = 500   # najduže dozvoljeno pitanje (zaštita od zloupotreb
 MAX_QUESTIONS = 20         # najviše pitanja po razgovoru (kontrola troškova)
 
 # ---------------------------------------------------------------- stranica
-st.set_page_config(page_title="Asistent za volontiranje i aktivizam", page_icon="🎓")
-st.title("Asistent za volontiranje i aktivizam")
+st.set_page_config(page_title="Asistent za volontiranje i aktivizam", page_icon="🤝")
+
+st.html("""
+<style>
+.block-container { max-width: 820px; padding-top: 4.5rem; }
+.zaglavlje { background: #4a1f70; border-radius: 22px; padding: 1.6rem 2rem; }
+.zaglavlje h1 { color: #fff; font-size: 2.1rem; font-weight: 800; padding: 0; margin: 0 0 .6rem; }
+.zaglavlje h1 span { color: #ffd166; }
+.zaglavlje p { color: #efe6f7; font-size: 1.08rem; margin: 0; }
+[data-testid="stSidebar"] { background: #f5f0fa; }
+.st-key-prijedlozi button { background: #fff; color: #2a2233; border: 1.5px solid #ddd2e8; border-radius: 14px; min-height: 3.2rem; }
+.st-key-prijedlozi button:hover { background: #fff6dc; color: #2a2233; border-color: #e0a100; }
+.stChatMessage { border-radius: 18px; padding: 1rem 1.15rem; }
+@media (max-width: 640px) { .zaglavlje h1 { font-size: 1.45rem; } }
+</style>
+<div class="zaglavlje">
+  <h1>Asistent za <span>volontiranje</span> i <span>aktivizam</span></h1>
+  <p>Zdravo! Reci mi šta te zanima, a ja ću ti pomoći da pronađeš svoje mjesto u Tuzli.</p>
+</div>
+""")
 
 with st.sidebar:
     st.header("O asistentu")
-    st.write(
-        "Odgovaram na pitanja o volontiranju i aktivizmu."
-    )
+    st.write("Odgovaram na pitanja o volontiranju i aktivizmu.")
     st.caption("Odgovori su samo iz naše baze znanja.")
-    if st.button("🔄 Novi razgovor"):
+    if st.button("🔄 Novi razgovor", width="stretch"):
         st.session_state.messages = []
         st.rerun()
 
+PRIJEDLOZI = [
+    "Gdje mogu volontirati ako imam 15 godina?",
+    "Koji pozivi za volontere su trenutno otvoreni?",
+    "Koja je razlika između aktivizma i volontiranja?",
+    "Kako da pokrenem vlastiti projekat?",
+]
+
+def postavi(pitanje):
+    st.session_state.kliknuto = pitanje
+
+with st.container(key="prijedlozi"):
+    st.caption("Klikni na pitanje ili napiši svoje:")
+    kolone = st.columns(2)
+    for i, pitanje in enumerate(PRIJEDLOZI):
+        kolone[i % 2].button(pitanje, key=f"prijedlog_{i}", on_click=postavi, args=(pitanje,), width="stretch")
+question = st.chat_input("Napiši svoje pitanje...") or st.session_state.pop("kliknuto", None)
 # ---------------------------------------------------------------- klijent i indeks
 load_dotenv(ROOT / ".env")
 if not os.getenv("OPENAI_API_KEY"):
