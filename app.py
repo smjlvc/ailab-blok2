@@ -26,21 +26,13 @@ st.set_page_config(page_title="Asistent za volontiranje i aktivizam", page_icon=
 
 st.markdown(
     """
-<style>
-.block-container { max-width: 820px; padding-top: 4.5rem; }
-.zaglavlje { background: #4a1f70; border-radius: 22px; padding: 1.6rem 2rem; margin-bottom: 1rem; }
-.zaglavlje h1 { color: #fff; font-size: 2.1rem; font-weight: 800; padding: 0; margin: 0 0 .6rem; }
-.zaglavlje h1 span { color: #ffd166; }
-.zaglavlje p { color: #efe6f7; font-size: 1.08rem; margin: 0; }
-[data-testid="stSidebar"] { background: #f5f0fa; }
-.st-key-prijedlozi button { background: #fff; color: #2a2233; border: 1.5px solid #ddd2e8; border-radius: 14px; min-height: 3.2rem; }
-.st-key-prijedlozi button:hover { background: #fff6dc; color: #2a2233; border-color: #e0a100; }
-.stChatMessage { border-radius: 18px; padding: 1rem 1.15rem; }
-@media (max-width: 640px) { .zaglavlje h1 { font-size: 1.45rem; } }
-</style>
-<div class="zaglavlje">
-  <h1>Asistent za <span>volontiranje</span> i <span>aktivizam</span></h1>
-  <p>Zdravo! Reci mi šta te zanima, a ja ću ti pomoći da pronađeš svoje mjesto u Tuzli.</p>
+<div style="background: #4a1f70; border-radius: 22px; padding: 1.6rem 2rem; margin-bottom: 1rem;">
+  <h1 style="color: #fff; font-size: 2.1rem; font-weight: 800; padding: 0; margin: 0 0 .6rem;">
+    Asistent za <span style="color: #ffd166;">volontiranje</span> i <span style="color: #ffd166;">aktivizam</span>
+  </h1>
+  <p style="color: #efe6f7; font-size: 1.08rem; margin: 0;">
+    Zdravo! Reci mi šta te zanima, a ja ću ti pomoći da pronađeš svoje mjesto u Tuzli.
+  </p>
 </div>
 """,
     unsafe_allow_html=True,
