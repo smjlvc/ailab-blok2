@@ -22,8 +22,8 @@ MAX_QUESTION_CHARS = 500   # najduže dozvoljeno pitanje (zaštita od zloupotreb
 MAX_QUESTIONS = 20         # najviše pitanja po razgovoru (kontrola troškova)
 
 # ---------------------------------------------------------------- stranica
-st.set_page_config(page_title="Studentski asistent", page_icon="🎓")
-st.title("🎓 Asistent za volontiranje i aktivizam")
+st.set_page_config(page_title="Asistent za volontiranje i aktivizam", page_icon="🎓")
+st.title("Asistent za volontiranje i aktivizam")
 
 with st.sidebar:
     st.header("O asistentu")
