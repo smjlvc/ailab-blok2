@@ -58,15 +58,23 @@ PRIJEDLOZI = [
     "Kako da pokrenem vlastiti projekat?",
 ]
 
+
 def postavi(pitanje):
     st.session_state.kliknuto = pitanje
+
 
 with st.container(key="prijedlozi"):
     st.caption("Klikni na pitanje ili napiši svoje:")
     kolone = st.columns(2)
     for i, pitanje in enumerate(PRIJEDLOZI):
-        kolone[i % 2].button(pitanje, key=f"prijedlog_{i}", on_click=postavi, args=(pitanje,), width="stretch")
-question = st.chat_input("Napiši svoje pitanje...") or st.session_state.pop("kliknuto", None)
+        kolone[i % 2].button(
+            pitanje,
+            key=f"prijedlog_{i}",
+            on_click=postavi,
+            args=(pitanje,),
+            width="stretch",
+        )
+
 # ---------------------------------------------------------------- klijent i indeks
 load_dotenv(ROOT / ".env")
 if not os.getenv("OPENAI_API_KEY"):
@@ -98,7 +106,8 @@ for m in st.session_state.messages:
             st.caption("Izvori: " + ", ".join(m["sources"]))
 
 # ---------------------------------------------------------------- novo pitanje
-question = st.chat_input("Postavi pitanje...")
+unos = st.chat_input("Napiši svoje pitanje...")
+question = unos or st.session_state.pop("kliknuto", None)
 
 if question:
     broj_pitanja = sum(m["role"] == "user" for m in st.session_state.messages)
