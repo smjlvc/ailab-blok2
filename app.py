@@ -25,17 +25,29 @@ MAX_QUESTIONS = 20         # najviše pitanja po razgovoru (kontrola troškova)
 st.set_page_config(page_title="Asistent za volontiranje i aktivizam", page_icon="🤝")
 
 st.markdown(
-    """
-<div style="background: #4a1f70 !important; border-radius: 22px !important; padding: 1.6rem 2rem !important; margin-bottom: 1rem !important;">
-  <h1 style="color: #fff !important; font-size: 2.1rem !important; font-weight: 800 !important; padding: 0 !important; margin: 0 0 .6rem !important;">
-    Asistent za <span style="color: #ffd166 !important;">volontiranje</span> i <span style="color: #ffd166 !important;">aktivizam</span>
-  </h1>
-  <p style="color: #efe6f7 !important; font-size: 1.08rem !important; margin: 0 !important;">
-    Zdravo! Reci mi šta te zanima, a ja ću ti pomoći da pronađeš svoje mjesto u Tuzli.
-  </p>
+
+"""
+
+<div style="background: #4a1f70; border-radius: 22px; padding: 1.6rem 2rem; margin-bottom: 1rem;">
+
+<h1 style="color: #fff; font-size: 2.1rem; font-weight: 800; padding: 0; margin: 0 0 .6rem;">
+
+Asistent za <span style="color: #ffd166;">volontiranje</span> i <span style="color: #ffd166;">aktivizam</span>
+
+</h1>
+
+<p style="color: #efe6f7; font-size: 1.08rem; margin: 0;">
+
+Zdravo! Reci mi šta te zanima, a ja ću ti pomoći da pronađeš svoje mjesto u Tuzli.
+
+</p>
+
 </div>
+
 """,
-    unsafe_allow_html=True,
+
+unsafe_allow_html=True,
+
 )
 
 with st.sidebar:
