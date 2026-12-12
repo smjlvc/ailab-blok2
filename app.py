@@ -23,13 +23,12 @@ MAX_QUESTIONS = 20         # najviše pitanja po razgovoru (kontrola troškova)
 
 # ---------------------------------------------------------------- stranica
 st.set_page_config(page_title="Studentski asistent", page_icon="🎓")
-st.title("🎓 Asistent za studente")
+st.title("🎓 Asistent za volontiranje i aktivizam")
 
 with st.sidebar:
     st.header("O asistentu")
     st.write(
-        "Odgovaram na pitanja o izboru karijere, razgovoru za posao, LinkedIn profilu "
-        "i umrežavanju, te preživljavanju prve godine na poslu."
+        "Odgovaram na pitanja o volontiranju i aktivizmu."
     )
     st.caption("Odgovori su samo iz naše baze znanja.")
     if st.button("🔄 Novi razgovor"):
