@@ -36,12 +36,6 @@ Asistent za <span style="color: #ffd166;">volontiranje</span> i <span style="col
 
 </h1>
 
-<p style="color: #efe6f7; font-size: 1.08rem; margin: 0;">
-
-Zdravo! Reci mi šta te zanima, a ja ću ti pomoći da pronađeš svoje mjesto u Tuzli.
-
-</p>
-
 </div>
 
 """,
