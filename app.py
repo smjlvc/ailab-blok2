@@ -24,10 +24,11 @@ MAX_QUESTIONS = 20         # najviše pitanja po razgovoru (kontrola troškova)
 # ---------------------------------------------------------------- stranica
 st.set_page_config(page_title="Asistent za volontiranje i aktivizam", page_icon="🤝")
 
-st.html("""
+st.markdown(
+    """
 <style>
 .block-container { max-width: 820px; padding-top: 4.5rem; }
-.zaglavlje { background: #4a1f70; border-radius: 22px; padding: 1.6rem 2rem; }
+.zaglavlje { background: #4a1f70; border-radius: 22px; padding: 1.6rem 2rem; margin-bottom: 1rem; }
 .zaglavlje h1 { color: #fff; font-size: 2.1rem; font-weight: 800; padding: 0; margin: 0 0 .6rem; }
 .zaglavlje h1 span { color: #ffd166; }
 .zaglavlje p { color: #efe6f7; font-size: 1.08rem; margin: 0; }
@@ -41,7 +42,9 @@ st.html("""
   <h1>Asistent za <span>volontiranje</span> i <span>aktivizam</span></h1>
   <p>Zdravo! Reci mi šta te zanima, a ja ću ti pomoći da pronađeš svoje mjesto u Tuzli.</p>
 </div>
-""")
+""",
+    unsafe_allow_html=True,
+)
 
 with st.sidebar:
     st.header("O asistentu")
